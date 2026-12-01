@@ -90,7 +90,7 @@ export function evaluateWriteGate(input: {
       `or to a command no OpenCode agent launched, so no agent may write into it.\n` +
       `Do NOT retry, do NOT poll it. Options:\n` +
       `  - ${idleHint}\n` +
-      `  - If you must work IN THIS pane, ask KπX in chat to press Ctrl-a L in ${input.paneId} (switches it to FREE), then resume.`,
+      `  - If you must work IN THIS pane, ask the operator in chat to press Ctrl-a L in ${input.paneId} (switches it to FREE), then resume.`,
   }
 }
 
@@ -110,7 +110,7 @@ export function validateSendPayload(input: { command?: string; keys?: string[] }
     if (BARE_CONFIRM_KEY.test(trimmed)) {
       throw new Error(
         "🔒 Auto-injection of HITL confirmation ('y'/'yes'/'oui') is blocked. " +
-        "Let KπX confirm interactively in the pane (or with explicit unattended authorization, pipe `printf \"y\\n\" | ...` inside the full command).",
+        "Let the operator confirm interactively in the pane (or with explicit unattended authorization, pipe `printf \"y\\n\" | ...` inside the full command).",
       )
     }
     if (CURL_INLINE_SECRET_HEADER.test(trimmed)) {
